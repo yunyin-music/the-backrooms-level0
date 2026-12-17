@@ -1,0 +1,105 @@
+# THE BACKROOMS · LEVEL 0
+
+一款基于 **Three.js** 的第一人称 3D 后室（Backrooms Level 0）恐怖游戏。纯浏览器运行，**零外部美术资源**——所有墙纸、地毯、吊顶、便条、贴花、手电光斑都由 Canvas 程序化生成，音效与环境声由 WebAudio 实时合成。
+
+**支持单机游玩，也支持最多 4 人跨公网联机合作（含近距离语音）。**
+
+---
+
+## 在线玩
+
+部署完成后直接打开 Pages 地址即可，无需安装：
+
+```
+https://<你的用户名>.github.io/<仓库名>/
+```
+
+联机不需要任何服务器：房间通过 **PeerJS 公共云信令** 建立，媒体与数据走 **WebRTC P2P**（内置 STUN 列表，自动 NAT 穿透）。
+
+> 语音需要 HTTPS 页面（Pages 默认就是 HTTPS）+ 浏览器麦克风授权。
+
+---
+
+## 玩法
+
+- 探索 **25×25 程序化迷宫**，找齐 3 处目标并开启出口。
+- 目标方案按种子随机：`fuses`（保险丝）/ `generator`（发电机）/ `valves`（阀门）。
+- 实体三种变体：`smiler`（笑魇）/ `mimic`（模仿者）/ `crawler`（爬行者），会听声、看手电、追踪、搜索、假撤离与扑杀。
+- 资源系统：手电电量、备用电池、5 张可阅读便条、动态压力导演。
+- 画面：HDR 后期、Bloom、胶片颗粒、暗角、色散、扫描线、低饱和冷暖分离调色。
+- 联机阵亡后可观战存活队友，并切换第一 / 第三人称。
+
+### 联机步骤
+
+1. 房主：标题页点「联机合作」→ 填代号 → **创建房间（主机）**，拿到 4 位房间号。
+2. 队友：打开**同一个页面地址** → 「联机合作」→ 填代号与房间号 → **加入房间**。
+3. 房主点 **开始合作**，3 秒倒计时后所有人一起进入同一张地图。
+
+房间上限 4 人；房主离开会解散房间（有二次确认）。
+
+---
+
+## 本地运行
+
+```bash
+npm install
+npm run build     # 打包 src/main.js -> game.js
+npm run serve     # 本地静态服务器 http://localhost:8765
+```
+
+也可以直接双击 `index.html`（单机可玩；`file://` 下无麦克风权限，语音不可用）。
+
+### 局域网 / 自建服务器模式
+
+`server.js` 保留了一套自带 WebSocket 信令 + 自签 HTTPS 的局域网服务器：
+
+```bash
+npm run lan       # HTTP 8765 / HTTPS 8443
+npm start         # 同上，并自动打开浏览器
+```
+
+端口可用环境变量覆盖：`PORT`、`SECURE_PORT`。
+
+---
+
+## 目录结构
+
+```text
+mx/
+├─ index.html            页面结构、HUD、标题、大厅、死亡/观战、设置等 DOM
+├─ styles.css            全部界面样式
+├─ game.js               构建产物（esbuild 打包压缩）
+├─ server.js             局域网模式：静态托管 + WebSocket 信令 + 自签 HTTPS
+├─ vendor/
+│  └─ peerjs.min.js      PeerJS 客户端（公网信令，MIT）
+├─ src/
+│  ├─ main.js            主流程、状态机、联机逻辑、观战、HUD、交互
+│  ├─ net.js             网络层：PeerJS 信令 + WebRTC 全网状 + 语音
+│  ├─ world.js           世界构建、迷宫装配、灯光
+│  ├─ maze.js            迷宫生成
+│  ├─ entity.js          实体 AI（听觉/视觉/追踪/扑杀）
+│  ├─ player.js          玩家控制器
+│  ├─ audio.js           WebAudio 程序化音效
+│  ├─ textures.js        Canvas 程序化贴图
+│  ├─ scenery.js         场景道具
+│  ├─ post.js            后期处理
+│  ├─ levels.js          关卡定义
+│  ├─ rng.js             可复现随机数
+│  └─ config.js          全局常量
+├─ .github/workflows/deploy.yml   GitHub Pages 自动构建发布
+└─ HANDOVER.md           项目交接文档（详细技术说明）
+```
+
+---
+
+## 部署到 GitHub Pages
+
+仓库已内置 workflow：推送到 `main` 即自动 `npm ci` → `npm run build` → 发布 `dist/`。
+
+首次需要在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+
+---
+
+## 许可
+
+MIT。PeerJS 遵循其自身 MIT 许可（见 `vendor/peerjs.LICENSE.txt`）。

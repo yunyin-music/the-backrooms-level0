@@ -5,10 +5,13 @@ _vendor/
 
 # 本地运行时产物
 *.log
+*.log.*
 *.pid
 .screenshots/
 .trae-html-share-packages/
 一键启动.bat
+dist/
+_tools/
 
 # 修复过程中的临时脚本与备份（不参与发布）
 _*.js
