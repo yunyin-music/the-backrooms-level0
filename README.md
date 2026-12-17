@@ -8,11 +8,11 @@
 
 ## 在线玩
 
-部署完成后直接打开 Pages 地址即可，无需安装：
+直接打开，无需安装：
 
-```
-https://<你的用户名>.github.io/<仓库名>/
-```
+**https://yunyin-music.github.io/the-backrooms-level0/**
+
+仓库：https://github.com/yunyin-music/the-backrooms-level0
 
 联机不需要任何服务器：房间通过 **PeerJS 公共云信令** 建立，媒体与数据走 **WebRTC P2P**（内置 STUN 列表，自动 NAT 穿透）。
 
