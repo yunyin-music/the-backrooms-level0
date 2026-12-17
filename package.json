@@ -1,0 +1,32 @@
+{
+  "name": "the-backrooms-level0",
+  "version": "1.0.0",
+  "description": "THE BACKROOMS · LEVEL 0 —— 基于 Three.js 的 3D 后室恐怖游戏，支持单机与最多 4 人公网联机",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=iife --target=es2020 --outfile=game.js --minify",
+    "build:dev": "esbuild src/main.js --bundle --format=iife --target=es2020 --outfile=game.js --sourcemap",
+    "watch": "esbuild src/main.js --bundle --format=iife --target=es2020 --outfile=game.js --sourcemap --watch",
+    "serve": "node server.js",
+    "lan": "node server.js",
+    "start": "node server.js --open"
+  },
+  "keywords": [
+    "backrooms",
+    "horror",
+    "threejs",
+    "webgl",
+    "game"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "selfsigned": "^5.5.0",
+    "three": "0.160.0",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.58.2"
+  }
+}

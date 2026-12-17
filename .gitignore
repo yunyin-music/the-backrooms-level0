@@ -1,0 +1,25 @@
+# 依赖与构建缓存
+node_modules/
+_vendor/
+.esbuild/
+
+# 本地运行时产物
+*.log
+*.pid
+.screenshots/
+.trae-html-share-packages/
+一键启动.bat
+
+# 修复过程中的临时脚本与备份（不参与发布）
+_*.js
+_*.json
+_*.txt
+_*.bin
+src/main.js.corrupt
+src/main.js.bak*
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
