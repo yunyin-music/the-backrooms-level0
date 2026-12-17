@@ -1021,7 +1021,7 @@ function beginCoopRun(seed, alone) {
   net.sendAll({ t: 'start', seed, levelId: G.levelId });
   closeLobby();
   startRun(true, seed, G.levelId);
-  pushToast(alone ? '局域网合作已开始 · 等待队友接入…' : '局域网合作已开始 · 找到目标并活下去', 3.0, 'amber', true);
+  pushToast(alone ? '联机合作已开始 · 等待队友接入…' : '联机合作已开始 · 找到目标并活下去', 3.0, 'amber', true);
 }
 
 // 主机：对开战后才连上的新队友补发种子与当前任务进度，使其中途加入
