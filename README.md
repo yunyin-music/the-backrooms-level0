@@ -14,9 +14,13 @@
 
 仓库：https://github.com/yunyin-music/the-backrooms-level0
 
-联机不需要任何服务器：房间通过 **PeerJS 公共云信令** 建立，媒体与数据走 **WebRTC P2P**（内置 STUN 列表，自动 NAT 穿透）。
+联机不需要自建服务器，双通道自动择优：
+
+1. **P2P 直连（首选）**：房间通过 **PeerJS 公共云信令** 建立，数据与语音走 **WebRTC P2P**（内置多组 STUN，自动 NAT 穿透）。延迟最低，语音可用。
+2. **中继兜底**：双方 NAT 都严格、打洞失败时，自动切到 **公共 MQTT broker**（`broker.emqx.io` 的 wss）转发数据。房间号不变，任何网络都能连；中继模式下语音不可用，会在大厅提示。
 
 > 语音需要 HTTPS 页面（Pages 默认就是 HTTPS）+ 浏览器麦克风授权。
+> 排查连通性时可在地址后加 `?relay=1` 强制走中继。
 
 ---
 
@@ -36,6 +40,8 @@
 3. 房主点 **开始合作**，3 秒倒计时后所有人一起进入同一张地图。
 
 房间上限 4 人；房主离开会解散房间（有二次确认）。
+
+连接建立顺序：先试 P2P 直连（约 7 秒超时），失败自动转中继。大厅底部会显示当前通道，`transport: relay` 时语音不可用。
 
 ---
 
@@ -74,7 +80,8 @@ mx/
 │  └─ peerjs.min.js      PeerJS 客户端（公网信令，MIT）
 ├─ src/
 │  ├─ main.js            主流程、状态机、联机逻辑、观战、HUD、交互
-│  ├─ net.js             网络层：PeerJS 信令 + WebRTC 全网状 + 语音
+│  ├─ net.js             网络层：PeerJS 信令 + WebRTC 全网状 + MQTT 中继 + 语音
+│  ├─ mqtt.js            极简 MQTT 3.1.1 over WebSocket 客户端（中继通道用）
 │  ├─ world.js           世界构建、迷宫装配、灯光
 │  ├─ maze.js            迷宫生成
 │  ├─ entity.js          实体 AI（听觉/视觉/追踪/扑杀）

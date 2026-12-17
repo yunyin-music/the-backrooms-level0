@@ -15,9 +15,11 @@ _tools/
 
 # 修复过程中的临时脚本与备份（不参与发布）
 _*.js
+_*.mjs
 _*.json
 _*.txt
 _*.bin
+_*.html
 src/main.js.corrupt
 src/main.js.bak*
 
